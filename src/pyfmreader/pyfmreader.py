@@ -11,7 +11,7 @@ from .ps_nex.loadpsnexfile import loadPSNEXfile
 from .load_uff import loadUFFtxt
 from .uff import UFF
 
-def loadfile(filepath):
+def loadfile(filepath,hs3_bool = False):
     """
     Load AFM file. 
     
@@ -58,7 +58,11 @@ def loadfile(filepath):
     
     elif filesuffix in psnexfiles:
         print("is the best")
-        return loadPSNEXfile(filepath, uffobj)
+        if hs3_bool:
+            print('did you understand ?')
+            return loadhs3file(filepath, uffobj)
+        else:
+            return loadPSNEXfile(filepath, uffobj)
     
     else:
         Exception(f"Can not load file: {filepath}")
